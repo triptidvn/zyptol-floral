@@ -2,7 +2,7 @@
 
 The pre-launch shop for Zyptol Home: five 500 ml home-cleaning products, a cart, a combo builder and pre-booking on WhatsApp. Launch: 4 January 2027.
 
-Live: https://zyptol-home.onrender.com
+Live: https://zyptol-floral.onrender.com
 
 ## What it does
 
@@ -92,7 +92,7 @@ HTTPS is automatic. Render tells the app its own address; add `SITE_URL` under *
 
 ## Links for QR codes and Instagram
 
-Each product has a short address, for example `https://zyptol-home.onrender.com/product/hand-wash`. A combo set can be opened directly with `/combos?set=kitchen`, `/combos?set=bathroom` or `/combos?set=home`. Use the final domain before printing QR codes, because a printed address cannot be changed.
+Each product has a short address, for example `https://zyptol-floral.onrender.com/product/hand-wash`. A combo set can be opened directly with `/combos?set=kitchen`, `/combos?set=bathroom` or `/combos?set=home`. Use the final domain before printing QR codes, because a printed address cannot be changed.
 
 ## Look and feel (floral redesign)
 

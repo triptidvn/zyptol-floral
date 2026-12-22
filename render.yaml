@@ -1,7 +1,7 @@
 # Render blueprint: Flask web service run by Gunicorn. HTTPS is automatic.
 services:
   - type: web
-    name: zyptol-home
+    name: zyptol-floral
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
