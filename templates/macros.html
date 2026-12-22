@@ -89,7 +89,7 @@
   <figure class="four-side">
     <ol class="sides" aria-label="The four sides of one bottle">
       {% for side, use in [('Front', 'Product information'), ('Right side', 'Ad space 1'), ('Back', 'Ad space 2'), ('Left side', 'Ad space 3')] %}
-      <li class="{{ 'is-front' if loop.first else 'is-ad' }}">
+      <li class="{{ 'is-front' if loop.first else 'is-partner' }}">
         <div class="pb" aria-hidden="true"><div class="pb-cap"></div><div class="pb-neck"></div><div class="pb-body"><div class="pb-label">
           {% if loop.first %}<b class="pl-brand">Zyptol Home</b><b class="pl-name">Floor Cleaner</b><i></i><i></i><i class="short"></i><i class="bars"></i>
           {% else %}<b class="pl-ad">Your brand</b><i></i><i class="short"></i><i class="qr"></i>{% endif %}
