@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}About the brand, mission and values | Zyptol Home{% endblock %}
+{% block desc %}Zyptol Home is the home-care range from Zyptol, an established name in cleaning and hygiene products. Read our story, mission, vision and values.{% endblock %}
+{% block content %}
+<div class="wrap page-head about-head"><p class="eyebrow">Our story</p><h1>From Zyptol, for the home you actually live in.</h1></div>
+<figure class="wide-pic">{{ ui.img('rooms/living-space', 'Sunlit living room with two Zyptol Home bottles on a low wooden bench', '100vw', True) }}</figure>
+<section class="sec wrap two-col">
+  <h2>The idea</h2>
+  <div class="prose">
+    <p class="lead">Zyptol is an established name in cleaning and hygiene products. Zyptol Home takes that work into the kitchen, the bathroom and the living room.</p>
+    <p>The range follows what every home cleans again and again: floors, the toilet, dishes, glass and hands. One bottle for each, and nothing extra to make the shelf look full.</p>
+    <p>Each job has a colour. You should not need to read a label to know which bottle is for the floor, and neither should whoever is helping you clean.</p>
+  </div>
+</section>
+<div class="garland" aria-hidden="true"></div>
+<section class="mv">
+  <div class="wrap"><div><h2>Our mission</h2><p>To make everyday cleaning more accessible, more convenient and more environmentally responsible.</p></div><div><h2>Our vision</h2><p>Homes where the thoughtful choice is also the ordinary one.</p></div></div>
+</section>
+<section class="sec wrap two-col">
+  <h2>What we hold on to</h2>
+  <dl class="rows">{% for t, d in content.VALUES %}<div><dt>{{ t }}</dt><dd>{{ d }}</dd></div>{% endfor %}</dl>
+</section>
+<section class="split nature-split">
+  <div class="nature-art about-art" aria-hidden="true"><div class="arch"></div>{{ ui.bot('palm', 'na-palm-l') }}{{ ui.bot('palm-b', 'na-palm-r') }}{{ ui.bot('lotus', 'na-lotus') }}{{ ui.bot('coconut', 'na-coconut') }}{{ ui.bot('mogra', 'na-mogra') }}{{ ui.bot('marigold', 'na-mari') }}</div>
+  <div class="split-text"><h2>Inspired by nature. Careful with the word.</h2><p class="lead">Nature shapes our direction and the choices we want to make. Being eco-conscious is work in progress, so we would rather show you what is done than promise perfection.</p><p>Ingredients will be on the product pages once they are confirmed.</p><a class="btn lime" href="{{ url_for('shop') }}">Meet the five</a></div>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Shop all five cleaners in 500 ml | Zyptol Home{% endblock %}
+{% block desc %}Floor Cleaner, Toilet Cleaner, Dishwash Liquid, Glass Cleaner and Hand Wash in 500 ml bottles. Shop by room or by need, then pre-book on WhatsApp.{% endblock %}
+{% block robots %}<link rel="canonical" href="{{ site_url }}{{ url_for('shop') }}">{% endblock %}
+{% block content %}
+<div class="wrap page-head head-art">
+  <div class="head-text">
+    <p class="eyebrow">The launch range</p>
+    <h1>Shop</h1>
+    <p class="lead">Five products, one size: 500 ml. Prices will be added at launch.</p>
+  </div>
+  <div class="mini-stage" aria-hidden="true"><div class="arch"></div>{{ ui.bot('palm-b', 'ms-palm') }}<div class="ms-bottles">{% for p in content.PRODUCTS %}<span class="b-{{ p.colour }}">{{ ui.bottle(p, True) }}</span>{% endfor %}</div><div class="ms-ledge"></div></div>
+</div>
+<div class="wrap filters">
+  <nav aria-label="Filter by room"><h2>Room</h2><ul class="chips"><li><a href="{{ url_for('shop') }}"{% if not need %} aria-current="page"{% endif %}>All</a></li>{% for r in content.ROOMS %}<li><a href="{{ url_for('room', slug=r.slug) }}">{{ r.name }}</a></li>{% endfor %}</ul></nav>
+  <nav aria-label="Filter by need"><h2>What needs cleaning?</h2><ul class="chips">{% for n in content.NEEDS %}<li><a href="{{ url_for('shop', key=n.key) }}"{% if need and need.key == n.key %} aria-current="page"{% endif %}>{{ n.name }}</a></li>{% endfor %}</ul></nav>
+</div>
+<div class="wrap shop-bar">
+  <p>{{ items|length }} {{ 'product' if items|length == 1 else 'products' }}{% if need %} for &ldquo;{{ need.name|lower }}&rdquo;. <a href="{{ url_for('shop') }}">Show all</a>{% endif %}</p>
+  {% if items|length > 1 %}
+  <p class="sort js-only"><label for="sort">Sort</label><select id="sort"><option value="">Our order</option><option value="name">Name, A to Z</option></select></p>
+  {% endif %}
+</div>
+<div class="wrap grid three shop-grid">
+  {% for p in items %}{{ ui.card(p, '(max-width: 700px) 46vw, 31vw', eager=loop.index < 3, level=2) }}{% endfor %}
+  <a class="promo" href="{{ url_for('combos') }}"><strong>Need a few? Build a combo.</strong><span class="more">Start a crate {{ ui.icon('arrow') }}</span>{{ ui.crate_art('promo-crate') }}</a>
+</div>
+{% endblock %}

@@ -1,0 +1,124 @@
+{# Responsive image. `key` is an entry in static/images/manifest.json #}
+{% macro srcset(key) %}{% for w in images[key].widths %}{{ asset('images/' ~ key ~ '-' ~ w ~ '.webp') }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}{% endmacro %}
+
+{% macro img(key, alt, sizes='100vw', eager=False, cls='') %}
+{% set i = images[key] %}
+<img {% if cls %}class="{{ cls }}" {% endif %}src="{{ asset('images/' ~ key ~ '-' ~ (i.widths|select('le', 1200)|max) ~ '.webp') }}" srcset="{{ srcset(key) }}" sizes="{{ sizes }}" width="{{ i.w }}" height="{{ i.h }}" alt="{{ alt }}" {% if eager %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}>
+{% endmacro %}
+
+{% macro icon(name) %}<svg class="ico" aria-hidden="true"><use href="#i-{{ name }}"/></svg>{% endmacro %}
+
+{# Botanical drawing from static/images/botanicals.svg (made by design/render-scripts/botanicals.py).
+   The viewBox values match that file, so each drawing keeps its shape; size it with a CSS width. #}
+{% set BOTANICALS = {'palm': '-46 58 437.2 319.5', 'palm-b': '-37.5 113.3 449.4 292.1', 'sprig': '0 0 130 200', 'lotus': '0 0 220 170',
+  'marigold': '-50 -50 100 100', 'mogra': '0 0 170 160', 'coconut': '0 0 240 160', 'peacock': '0 0 124 324'} %}
+{% macro bot(name, cls='') %}{% set box = BOTANICALS[name].split(' ') %}<svg class="bot{{ ' ' ~ cls if cls }}" viewBox="0 0 {{ box[2] }} {{ box[3] }}" aria-hidden="true" focusable="false"><use href="{{ asset('images/botanicals.svg') }}#{{ name }}"/></svg>{% endmacro %}
+
+{# A product bottle cut out of its background #}
+{% macro bottle(p, eager=False) %}{% set cut = images['products/' ~ p.slug ~ '-cut'] %}<img src="{{ asset('images/products/' ~ p.slug ~ '-cut.webp') }}" width="{{ cut.w }}" height="{{ cut.h }}" alt=""{% if eager %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>{% endmacro %}
+
+{% macro wa_button(href, text, cls='btn') %}
+<a class="{{ cls }}" href="{{ href }}" target="_blank" rel="noopener">{{ icon('wa') }}{{ text }}</a>
+{% endmacro %}
+
+{% macro logo(w, eager=False) %}
+<img src="{{ asset('images/logo/zyptol-homes' ~ ('-small' if w < 111 else '') ~ '.webp') }}" width="{{ w }}" height="{{ (w * 245 / 440)|round|int }}" alt="Zyptol Homes"{% if not eager %} loading="lazy"{% endif %}>
+{% endmacro %}
+
+{# The one product card used across the shop: the bottle stands in an arch of its own colour.
+   `sizes` is no longer needed (the cut-out bottle is one small file) and is kept so older calls still work. #}
+{% macro card(p, sizes=None, line=None, eager=False, level=3) %}
+<article class="card c-{{ p.colour }}" data-product="{{ p.slug }}">
+  <a class="card-pic" href="{{ url_for('product', slug=p.slug) }}" tabindex="-1" aria-hidden="true">{{ bot('sprig', 'card-sprig') }}{{ bottle(p, eager) }}</a>
+  <h{{ level }} class="card-name"><a href="{{ url_for('product', slug=p.slug) }}">{{ p.name }}</a></h{{ level }}>
+  <p class="card-line">{{ line or p.line }}</p>
+  <p class="card-meta"><span class="size-tag">{{ p.size }}</span> <span>{{ price_label(p) }}</span></p>
+  <button type="button" class="btn line js-only" data-add="{{ p.slug }}" aria-label="Add {{ p.name }} to cart">Add to cart</button>
+  <noscript><a class="btn line" href="{{ wa_product(p) }}">Pre-book on WhatsApp</a></noscript>
+</article>
+{% endmacro %}
+
+{% macro stepper(label, value=1, min=1) %}
+<div class="step" data-step role="group" aria-label="{{ label }}"><button type="button" data-dec aria-label="One less">&minus;</button><output>{{ value }}</output><button type="button" data-inc aria-label="One more">+</button></div>
+{% endmacro %}
+
+{# Launch countdown. JavaScript fills in the numbers. #}
+{% macro countdown(cls) %}
+<div class="{{ cls }}" data-countdown="{{ cfg.LAUNCH_AT }}">
+  <p class="count-label">Launching {{ cfg.LAUNCH_LABEL }}</p>
+  <dl class="js-only" role="timer" aria-label="Time left until launch">{% for unit, short in [('days', 'd'), ('hours', 'h'), ('minutes', 'm'), ('seconds', 's')] %}<div><dd data-unit="{{ unit }}">--</dd><dt>{{ short if cls == 'ticker' else unit }}</dt></div>{% endfor %}</dl>
+</div>
+{% endmacro %}
+
+{# An enquiry form from content.FORMS #}
+{% macro enquiry(form, kind, values, errors, limits) %}
+<form class="form" method="post" action="{{ url_for('enquiry', kind=kind) }}" id="form" data-greeting="{{ form.greeting }}" novalidate>
+  {% if errors %}<p class="form-alert" role="alert">Some answers are missing. Please check the fields marked below.</p>{% endif %}
+  {% for name, label, type, required, options in form.fields %}
+  {% set err = errors.get(name) %}{% set id = 'f-' ~ name %}
+  {% if type == 'checks' %}
+  <fieldset class="field" data-label="{{ label|replace('?', '') }}" data-checks="{{ 'required' if required }}"{% if err %} aria-describedby="{{ id }}-e"{% endif %}>
+    <legend>{{ label }}{% if not required %} <small>optional</small>{% endif %}</legend>
+    <div class="checks">{% for o in options %}<label><input type="checkbox" name="{{ name }}" value="{{ o }}"{% if o in values.get(name, []) %} checked{% endif %}><span>{{ o }}</span></label>{% endfor %}</div>
+    <p class="err" id="{{ id }}-e"{% if not err %} hidden{% endif %}>{{ err or '' }}</p>
+  </fieldset>
+  {% else %}
+  <div class="field" data-label="{{ label|replace('?', '') }}">
+    <label for="{{ id }}">{{ label }}{% if not required %} <small>optional</small>{% endif %}</label>
+    {% set attrs %}id="{{ id }}" name="{{ name }}"{% if required %} required{% endif %} aria-describedby="{{ id }}-e"{% if err %} aria-invalid="true"{% endif %}{% endset %}
+    {% if type == 'select' %}
+    <select {{ attrs }}><option value="">Choose one</option>{% for o in options %}<option{% if values.get(name) == o %} selected{% endif %}>{{ o }}</option>{% endfor %}</select>
+    {% elif type == 'textarea' %}
+    <textarea {{ attrs }} rows="4" maxlength="{{ limits.textarea }}">{{ values.get(name, '') }}</textarea>
+    {% else %}
+    <input type="text" {{ attrs }} maxlength="{{ limits.text }}" value="{{ values.get(name, '') }}"{% if name == 'name' %} autocomplete="name"{% elif name == 'company' %} autocomplete="organization"{% elif name == 'city' %} autocomplete="address-level2"{% endif %}>
+    {% endif %}
+    <p class="err" id="{{ id }}-e"{% if not err %} hidden{% endif %}>{{ err or '' }}</p>
+  </div>
+  {% endif %}
+  {% endfor %}
+  <noscript><p>If the button below does not work, <a href="{{ wa_general }}">write to us on WhatsApp</a>.</p></noscript>
+  <button class="btn" type="submit">{{ icon('wa') }}{{ form.button }}</button>
+  <p class="small">WhatsApp opens with your answers written out. You can edit them there, and nothing is sent until you press send. This website does not store your answers.</p>
+</form>
+{% endmacro %}
+
+{# Packaging advertising concept: the four-side bottle and the wraparound label. Used on the homepage and the advertising page. #}
+{% macro pack_diagram() %}
+<div class="pack-grid">
+  <figure class="four-side">
+    <ol class="sides" aria-label="The four sides of one bottle">
+      {% for side, use in [('Front', 'Product information'), ('Right side', 'Ad space 1'), ('Back', 'Ad space 2'), ('Left side', 'Ad space 3')] %}
+      <li class="{{ 'is-front' if loop.first else 'is-ad' }}">
+        <div class="pb" aria-hidden="true"><div class="pb-cap"></div><div class="pb-neck"></div><div class="pb-body"><div class="pb-label">
+          {% if loop.first %}<b class="pl-brand">Zyptol Home</b><b class="pl-name">Floor Cleaner</b><i></i><i></i><i class="short"></i><i class="bars"></i>
+          {% else %}<b class="pl-ad">Your brand</b><i></i><i class="short"></i><i class="qr"></i>{% endif %}
+        </div></div></div>
+        <p><strong>{{ side }}</strong>{{ use }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    <figcaption>Four-side bottle: one face for Zyptol Home, three for partner brands.</figcaption>
+  </figure>
+  <figure class="wrap-label">
+    <div class="wl" aria-hidden="true">
+      <div class="wl-top"><b>Zyptol Home</b><i></i><i></i><i></i></div>
+      <div class="wl-ad"><b>Your brand</b><i></i><i class="short"></i><i class="qr"></i></div>
+    </div>
+    <ul class="wl-key">
+      <li><i class="k-top"></i>Top strip, about 15%: product details</li>
+      <li><i class="k-ad"></i>About 85%: one partner's message</li>
+    </ul>
+    <figcaption>Wraparound label for round bottles.</figcaption>
+  </figure>
+</div>
+{% endmacro %}
+
+{# The five bottles standing in a wooden crate under an arch (decorative) #}
+{% macro crate_art(cls='') %}
+<div class="home-crate{{ ' ' ~ cls if cls }}" aria-hidden="true">
+  {{ bot('palm-b', 'crate-palm') }}
+  <div class="hc-bottles">{% for p in content.PRODUCTS %}<span class="b-{{ p.colour }}">{{ bottle(p) }}</span>{% endfor %}</div>
+  <div class="hc-front"></div>
+</div>
+{% endmacro %}

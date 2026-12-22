@@ -1,0 +1,32 @@
+{% set here = request.endpoint %}
+<div class="topbar">
+  <div class="wrap">
+    {{ ui.countdown('ticker') }}
+    <ul class="topbar-links">
+      <li class="wide-only"><a href="{{ url_for('business') }}">B2B enquiry</a></li>
+      <li class="wide-only"><a href="{{ url_for('advertising') }}">Packaging advertising</a></li>
+      <li><a class="topbar-link" href="{{ url_for('shop') }}">Pre-book the first bottles</a></li>
+    </ul>
+  </div>
+</div>
+<header class="head">
+  <div class="wrap head-in">
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span>Menu</button>
+    <a class="logo" href="{{ url_for('home') }}" aria-label="Zyptol Home, homepage">{{ ui.logo(104, True) }}</a>
+    <nav id="menu" aria-label="Main">
+      <ul class="menu">
+        <li class="has-sub">
+          <a href="{{ url_for('shop') }}"{% if here in ('shop', 'room', 'product') %} aria-current="true"{% endif %}>Shop</a>
+          <div class="sub">
+            <div><p>Products</p><ul>{% for p in content.PRODUCTS %}<li><a href="{{ url_for('product', slug=p.slug) }}"><i class="dot c-{{ p.colour }}"></i>{{ p.name }}</a></li>{% endfor %}</ul></div>
+            <div><p>Rooms</p><ul>{% for r in content.ROOMS %}<li><a href="{{ url_for('room', slug=r.slug) }}">{{ r.name }}</a></li>{% endfor %}<li><a href="{{ url_for('shop') }}">All products</a></li></ul></div>
+          </div>
+        </li>
+        {% for name, text in [('combos', 'Combos'), ('refills', 'Refills'), ('about', 'Our story'), ('business', 'Business'), ('advertising', 'Advertise'), ('contact', 'Contact')] %}
+        <li><a href="{{ url_for(name) }}"{% if here == name %} aria-current="page"{% endif %}>{{ text }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <a class="cart-link" href="{{ url_for('cart') }}" data-cart-open>{{ ui.icon('cart') }}<span>Cart</span> <b data-cart-count hidden></b></a>
+  </div>
+</header>

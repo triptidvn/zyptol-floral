@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Advertise on our bottle labels | Zyptol Home{% endblock %}
+{% block desc %}Put your brand on a Zyptol Home bottle label. See how label space could work and send a partnership enquiry on WhatsApp.{% endblock %}
+{% block share %}images/partnerships/share.jpg{% endblock %}
+{% block content %}
+<section class="ad-hero">
+  <div class="wrap"><div><p class="eyebrow">Packaging advertising</p><h1>Your brand, beside the kitchen sink.</h1><p class="lead">A cleaning bottle stays in view at home until it is empty. We are opening part of our label to other brands.</p><a class="btn" href="#form">Ask about a space</a></div>
+  <div class="arch-pic">{{ ui.img('partnerships/advert', 'Three bottles with label space marked Your brand here', '(max-width: 900px) 92vw, 46vw', True) }}{{ ui.bot('marigold', 'ap-mari') }}</div></div>
+</section>
+<section class="pack pack-page" aria-labelledby="formats-h">
+  <div class="wrap">
+    <div class="pack-head"><div><p class="eyebrow">Our packaging innovation</p><h2 id="formats-h">Two label formats</h2></div><p class="lead">Every side of the bottle can carry a message, kept apart from the product directions and safety text.</p></div>
+    {{ ui.pack_diagram() }}
+    <p class="small pack-note">Concepts from our packaging study. Formats, sizes and prices are not final, and no partner brand is shown.</p>
+  </div>
+</section>
+<section class="sec wrap two-col">
+  <div><h2>How it could work</h2>
+    <dl class="rows"><div><dt>The space</dt><dd>A marked panel on the label, kept apart from product directions and safety text.</dd></div><div><dt>The bottle</dt><dd>Choose the product that suits you. A tile brand may like Floor, a cookware brand may like Dish.</dd></div><div><dt>The fit</dt><dd>We look at every message together, so it belongs in a family home.</dd></div><div><dt>The terms</dt><dd>Artwork, quantity, dates and price are agreed with you directly.</dd></div></dl>
+    <p class="small">The bottles shown are concepts, not existing partnerships. Formats and prices are not final.</p></div>
+  <div class="form-card"><h2>Tell us about your brand</h2>{{ ui.enquiry(form, kind, values, errors, limits) }}</div>
+</section>
+{% endblock %}

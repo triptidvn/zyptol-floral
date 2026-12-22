@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}{{ p.name }}, {{ p.size }} | Zyptol Home{% endblock %}
+{% block desc %}{{ p.name }} by Zyptol Home in a {{ p.size }} bottle. {{ p.line }}. Launching {{ cfg.LAUNCH_LABEL }}. Choose a quantity and pre-book on WhatsApp.{% endblock %}
+{% block share %}images/products/{{ p.slug }}-share.jpg{% endblock %}
+{% block body %}has-buybar c-{{ p.colour }}{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{{ {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Shop", "item": site_url ~ url_for('shop')},
+  {"@type": "ListItem", "position": 2, "name": p.name, "item": site_url ~ request.path}]}|tojson }}
+</script>
+{% endblock %}
+{% block content %}
+{% macro pending(what) %}<p>To be confirmed. We will add the {{ what }} here from the approved label. <a href="{{ wa_general }}" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>{% endmacro %}
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="{{ url_for('shop') }}">Shop</a> <span aria-hidden="true">/</span> <span aria-current="page">{{ p.name }}</span></nav>
+<section class="wrap pdp" data-product="{{ p.slug }}">
+  <div class="gallery-wrap">{{ ui.bot('sprig', 'pdp-sprig') }}
+  <div class="gallery" tabindex="0" role="group" aria-label="Pictures of {{ p.name }}">
+    <figure>{{ ui.img('products/' ~ p.slug ~ '-studio', p.name ~ ' ' ~ p.size ~ ' bottle, design mock-up', '(max-width: 900px) 92vw, 56vw', True) }}</figure>
+    <figure>{{ ui.img('products/' ~ p.slug ~ '-detail', 'Close view of the ' ~ p.name ~ ' label, design mock-up', '(max-width: 900px) 92vw, 28vw') }}</figure>
+    <figure>{{ ui.img('products/' ~ p.slug ~ '-home', p.name ~ ' bottle at home, design mock-up', '(max-width: 900px) 92vw, 28vw') }}</figure>
+  </div>
+  </div>
+  <div class="buy">
+    <p class="eyebrow">{{ p.line }}</p>
+    <h1>{{ p.name }}</h1>
+    <p class="lead">{{ p.intro }}</p>
+    <dl class="facts">
+      <div><dt>Size</dt><dd><span class="size">{{ p.size }}</span></dd></div>
+      <div><dt>Price</dt><dd>{{ price_label(p) if p.price else 'Announced at launch' }}</dd></div>
+      <div><dt>Status</dt><dd>Pre-booking open, launching {{ cfg.LAUNCH_LABEL }}</dd></div>
+    </dl>
+    <div class="buy-row js-only">{{ ui.stepper('Quantity') }}<button type="button" class="btn" data-add="{{ p.slug }}" data-use-qty>Add to cart</button></div>
+    {{ ui.wa_button(wa_product(p), 'Pre-book on WhatsApp', 'btn line wide wa-now') }}
+    <p class="small">You are not charged here. Zyptol confirms price, stock and delivery with you on WhatsApp.</p>
+    <div class="folds">
+      <details open><summary>Where you would use it</summary><ul>{% for w in p.where %}<li>{{ w }}</li>{% endfor %}</ul></details>
+      <details><summary>How to use</summary>{% if p.directions %}<p>{{ p.directions }}</p>{% else %}{{ pending('directions') }}{% endif %}</details>
+      <details><summary>Ingredients</summary>{% if p.ingredients %}<p>{{ p.ingredients }}</p>{% else %}{{ pending('ingredients') }}{% endif %}</details>
+      <details><summary>Refills</summary>{% if p.refill %}<p>Available as a refill pack.</p>{% else %}<p>Refill packs are not on sale yet. <a href="{{ url_for('refills') }}">Tell us if you would use one</a>.</p>{% endif %}</details>
+    </div>
+  </div>
+</section>
+<section class="sec wrap">
+  <div class="sec-head"><div><p class="eyebrow">Pairs well with</p><h2>Goes on the same shelf</h2></div><a class="more" href="{{ url_for('combos') }}">Build a combo {{ ui.icon('arrow') }}</a></div>
+  <div class="grid three rail">{% for s in p.goes_with %}{{ ui.card(content.BY_SLUG[s], '(max-width: 700px) 60vw, 31vw') }}{% endfor %}</div>
+</section>
+{% endblock %}
+{% block dock %}
+<div class="buybar js-only" data-product="{{ p.slug }}">{{ ui.stepper('Quantity') }}<button type="button" class="btn lime" data-add="{{ p.slug }}" data-use-qty>Add to cart</button></div>
+{% endblock %}

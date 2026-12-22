@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Build a combo of home cleaners | Zyptol Home{% endblock %}
+{% block desc %}Fill a crate with any mix of Zyptol Home floor, toilet, dish, glass and hand care in 500 ml bottles. Review it and pre-book on WhatsApp.{% endblock %}
+{% block share %}images/combos/share.jpg{% endblock %}
+{% block body %}has-buybar{% endblock %}
+{% block content %}
+<div class="wrap page-head combo-head">
+  <p class="eyebrow">Combos</p>
+  <h1>Build a combo</h1>
+  <p class="lead">Start with two bottles and stop at twelve. Mix them any way you like.</p>
+</div>
+<section class="wrap builder" data-builder>
+  <div>
+    <div class="starts js-only"><h2>Start from a set</h2><ul class="chips">{% for s in content.SETS %}<li><button type="button" data-set="{{ s.key }}" aria-pressed="false">{{ s.name }}</button></li>{% endfor %}<li><button type="button" data-clear>Empty crate</button></li></ul></div>
+    <h2 class="pick-h">Pick your bottles</h2>
+    <ul class="picks">
+      {% for p in content.PRODUCTS %}{% set cut = images['products/' ~ p.slug ~ '-cut'] %}
+      <li class="pick c-{{ p.colour }}" data-pick="{{ p.slug }}">
+        <a class="pick-pic" href="{{ url_for('product', slug=p.slug) }}" tabindex="-1" aria-hidden="true"><img src="{{ asset('images/products/' ~ p.slug ~ '-cut.webp') }}" alt="" width="{{ cut.w }}" height="{{ cut.h }}"></a>
+        <div><h3><a href="{{ url_for('product', slug=p.slug) }}">{{ p.name }}</a></h3><p>{{ p.size }}, {{ price_label(p)|lower }}</p></div>
+        <div class="js-only">{{ ui.stepper(p.name, 0) }}</div>
+      </li>
+      {% endfor %}
+    </ul>
+    <noscript><p class="form-alert">The combo builder needs JavaScript. You can still <a href="{{ wa_general }}">send us your list on WhatsApp</a>.</p></noscript>
+  </div>
+  <aside class="crate-side js-only" aria-labelledby="crate-h">
+    <div class="crate" data-crate aria-hidden="true">{{ ui.bot('palm-b', 'crate-bg-palm') }}<div class="crate-in"></div><p class="crate-empty">Your crate is empty</p><div class="crate-front"><span data-crate-count>0 bottles</span></div></div>
+    <div class="crate-sum">
+      <h2 id="crate-h" tabindex="-1">Your combo</h2>
+      <ul data-crate-list></ul>
+      <p class="small" data-crate-note role="status"></p>
+      <button type="button" class="btn lime wide" data-add-combo disabled>Add combo to cart</button>
+      <a class="btn line wide" data-combo-wa target="_blank" rel="noopener" hidden>{{ ui.icon('wa') }}Pre-book this combo</a>
+      <p class="small">Combo prices are not announced yet. Zyptol confirms them with you on WhatsApp.</p>
+    </div>
+  </aside>
+</section>
+{% endblock %}
+{% block dock %}
+<div class="buybar js-only combo-bar"><p><strong data-crate-count>0 bottles</strong><a href="#crate-h">See crate</a></p><button type="button" class="btn lime" data-add-combo disabled>Add combo</button></div>
+{% endblock %}

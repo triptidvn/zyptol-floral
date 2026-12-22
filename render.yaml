@@ -1,0 +1,14 @@
+# Render blueprint: Flask web service run by Gunicorn. HTTPS is automatic.
+services:
+  - type: web
+    name: zyptol-home
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+# SITE_URL is optional. Render supplies the onrender.com address by itself
+# (RENDER_EXTERNAL_URL). Add SITE_URL in the dashboard only for a custom domain.

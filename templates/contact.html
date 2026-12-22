@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Contact us on WhatsApp | Zyptol Home{% endblock %}
+{% block desc %}Questions about Zyptol Home products, pre-booking, combos or business supply? Message us on WhatsApp at {{ cfg.WHATSAPP_DISPLAY }}.{% endblock %}
+{% block content %}
+<section class="wrap contact">
+  <div class="contact-text">{{ ui.bot('mogra', 'contact-mogra') }}<p class="eyebrow">Contact</p><h1>Ask us anything.</h1><p class="lead">We take questions and pre-bookings on WhatsApp.</p>
+    <p class="phone"><a href="{{ wa_general }}" target="_blank" rel="noopener">{{ cfg.WHATSAPP_DISPLAY }}</a></p>
+    <ul class="links"><li><a href="{{ url_for('business') }}">Bulk or commercial supply {{ ui.icon('arrow') }}</a></li><li><a href="{{ url_for('advertising') }}">Advertising on our labels {{ ui.icon('arrow') }}</a></li><li><a href="{{ url_for('cart') }}">Finish a pre-booking {{ ui.icon('arrow') }}</a></li></ul></div>
+  <div class="form-card"><h2>Write a message</h2>{{ ui.enquiry(form, kind, values, errors, limits) }}</div>
+</section>
+{% endblock %}

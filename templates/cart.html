@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Your cart | Zyptol Home{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="wrap page-head"><p class="eyebrow">Pre-booking</p><h1>Your cart</h1></div>
+<section class="wrap cart-page js-only" data-cart-page>
+  <div data-cart-lines></div>
+  <form class="form checkout" data-cart-foot novalidate>
+    <h2>Pre-book on WhatsApp</h2>
+    <p class="sum"><span>Total</span> <strong data-cart-total></strong></p>
+    <div class="field"><label for="c-name">Your name <small>optional</small></label><input id="c-name" name="name" type="text" maxlength="80" autocomplete="name"></div>
+    <div class="field"><label for="c-city">City or PIN code <small>optional</small></label><input id="c-city" name="city" type="text" maxlength="80" autocomplete="postal-code"></div>
+    <div class="field"><label for="c-note">Question or note <small>optional</small></label><textarea id="c-note" name="note" rows="3" maxlength="400"></textarea></div>
+    <details class="preview"><summary>See the message we will write</summary><pre data-cart-message></pre></details>
+    <a class="btn wide" data-cart-wa target="_blank" rel="noopener">{{ ui.icon('wa') }}Continue on WhatsApp</a>
+    <p class="small">This opens WhatsApp with your list. It is a request, not a confirmed order: nothing is booked until Zyptol replies with price, stock and delivery.</p>
+  </form>
+</section>
+<noscript><p class="wrap lead">The cart needs JavaScript. You can <a href="{{ wa_general }}">pre-book by message on WhatsApp</a> instead.</p></noscript>
+{% endblock %}

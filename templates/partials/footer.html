@@ -1,0 +1,15 @@
+<footer class="foot">
+  <div class="garland" aria-hidden="true"></div>
+  {{ ui.bot('peacock', 'foot-peacock') }}
+  <div class="wrap">
+    <p class="foot-line">Five bottles.<br><em>Five jobs.</em></p>
+    <div class="foot-grid">
+      <nav aria-label="Products"><h2>Products</h2><ul>{% for p in content.PRODUCTS %}<li><a href="{{ url_for('product', slug=p.slug) }}">{{ p.name }}</a></li>{% endfor %}</ul></nav>
+      <nav aria-label="Shop by"><h2>Shop by</h2><ul>{% for r in content.ROOMS %}<li><a href="{{ url_for('room', slug=r.slug) }}">{{ r.name }}</a></li>{% endfor %}<li><a href="{{ url_for('combos') }}">Combos</a></li><li><a href="{{ url_for('refills') }}">Refills</a></li></ul></nav>
+      <nav aria-label="Company"><h2>Zyptol Home</h2><ul><li><a href="{{ url_for('about') }}">Our story</a></li><li><a href="{{ url_for('business') }}">Business supply</a></li><li><a href="{{ url_for('advertising') }}">Advertise on our labels</a></li><li><a href="{{ url_for('contact') }}">Contact</a></li></ul></nav>
+      <div class="foot-talk"><h2>Talk to us</h2><p><a href="{{ wa_general }}" target="_blank" rel="noopener">{{ ui.icon('wa') }}{{ cfg.WHATSAPP_DISPLAY }}</a><br>on WhatsApp</p>
+        {% if cfg.SOCIAL_LINKS %}<ul>{% for name, url in cfg.SOCIAL_LINKS.items() %}<li><a href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a></li>{% endfor %}</ul>{% endif %}</div>
+    </div>
+    <div class="foot-end"><span class="foot-logo">{{ ui.logo(120) }}</span><p>Launching {{ cfg.LAUNCH_LABEL }}. Bottles and labels shown are design mock-ups. Final packaging may look different.</p><p>&copy; {{ cfg.LAUNCH_AT[:4] }} Zyptol Home</p></div>
+  </div>
+</footer>

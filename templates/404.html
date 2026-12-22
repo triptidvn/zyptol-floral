@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Page not found | Zyptol Home{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="wrap page-head missing">{{ ui.bot('lotus', 'missing-lotus') }}<p class="eyebrow">Page not found</p><h1>This shelf is empty.</h1><p class="lead">The link may be old or mistyped.</p><p class="btns"><a class="btn" href="{{ url_for('shop') }}">Go to the shop</a><a class="btn line" href="{{ url_for('home') }}">Homepage</a></p></section>
+{% endblock %}

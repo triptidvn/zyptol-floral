@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% block body %}home{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{{ {"@context": "https://schema.org", "@type": "WebSite", "name": cfg.BRAND_NAME, "url": site_url ~ "/", "inLanguage": "en-IN",
+    "publisher": {"@type": "Organization", "name": cfg.BRAND_NAME, "url": site_url ~ "/", "logo": site_url ~ asset('images/logo/zyptol-homes.png')}}|tojson }}
+</script>
+{% endblock %}
+{% block content %}
+{% set bot = ui.bot %}
+
+{# ---------- Hero: headline on the left, the five bottles on a plinth under an arch on the right ---------- #}
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="eyebrow">Home care from Zyptol &middot; launching {{ cfg.LAUNCH_LABEL }}</p>
+      <h1>A little nature. <em>A lot of clean.</em></h1>
+      <p class="lead">Five everyday cleaners for floors, toilets, dishes, glass and hands. Choose yours and pre-book on WhatsApp.</p>
+      <p class="btns"><a class="btn" href="{{ url_for('shop') }}">Shop the five {{ ui.icon('arrow') }}</a><a class="btn line" href="{{ url_for('combos') }}">Build a combo</a></p>
+    </div>
+    <div class="stage">
+      <div class="arch" aria-hidden="true"></div>
+      {{ bot('palm', 'st-palm-l') }}{{ bot('palm-b', 'st-palm-r') }}
+      <div class="plinth" aria-hidden="true"></div>
+      <ul class="bottles">
+        {% for p in content.PRODUCTS %}
+        <li class="b-{{ p.colour }}"><a href="{{ url_for('product', slug=p.slug) }}" aria-label="{{ p.name }}">{{ ui.bottle(p, True) }}<span>{{ p.short }}</span></a></li>
+        {% endfor %}
+      </ul>
+      {{ bot('coconut', 'st-coconut') }}{{ bot('lotus', 'st-lotus') }}{{ bot('marigold', 'st-mari st-mari-1') }}{{ bot('marigold', 'st-mari st-mari-2') }}
+    </div>
+  </div>
+</section>
+
+{# ---------- Shop by concern: rooms, then the everyday jobs ---------- #}
+<section class="concern wrap" aria-labelledby="concern-h">
+  <div class="concern-intro">
+    {{ bot('sprig', 'concern-sprig') }}
+    <h2 id="concern-h">Shop by concern</h2>
+    <p>Find the right bottle for every corner of home.</p>
+    <a class="more" href="{{ url_for('shop') }}">See all products {{ ui.icon('arrow') }}</a>
+  </div>
+  <ul class="concern-rooms">
+    {% for r in content.ROOMS %}
+    <li><a class="room" href="{{ url_for('room', slug=r.slug) }}">{{ ui.img(r.image, '', '(max-width: 700px) 80vw, (max-width: 1100px) 33vw, 26vw') }}<span class="tag">{{ bot(['marigold', 'lotus', 'sprig'][loop.index0], 'tag-flower') }}<strong>{{ r.name }}</strong>{{ ui.icon('arrow') }}</span></a></li>
+    {% endfor %}
+  </ul>
+  <div class="needs">
+    <h3>Or start with what needs cleaning</h3>
+    <ul>{% for n in content.NEEDS %}{% set p = content.BY_SLUG[n['items'][0]] %}
+      <li><a class="c-{{ p.colour }}" href="{{ url_for('product', slug=p.slug) }}"><i class="dot"></i><span>{{ n.name }}</span><em>{{ p.name }}</em></a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ---------- The five products ---------- #}
+<section class="products wrap" aria-labelledby="products-h">
+  <div class="orn-head">
+    <div class="orn" aria-hidden="true">{{ bot('marigold') }}</div>
+    <h2 id="products-h">Our products</h2>
+    <div class="orn" aria-hidden="true">{{ bot('marigold') }}</div>
+  </div>
+  <p class="orn-sub">Five bottles for five jobs, all in 500 ml. Add what you need and pre-book the lot in one WhatsApp message.</p>
+  <div class="grid five">{% for p in content.PRODUCTS %}{{ ui.card(p) }}{% endfor %}</div>
+  <p class="center"><a class="more" href="{{ url_for('shop') }}">See the shop {{ ui.icon('arrow') }}</a></p>
+</section>
+
+{# ---------- Combos ---------- #}
+<section class="crate-band">
+  <div class="wrap crate-band-in">
+    <div class="crate-copy">
+      <p class="eyebrow">Combos</p>
+      <h2>Fill a crate.</h2>
+      <p class="lead">Two kitchens, three bathrooms, one big house? Pick the bottles and how many of each, then pre-book them as one combo.</p>
+      <ul class="sets">{% for s in content.SETS %}<li><a href="{{ url_for('combos', set=s.key) }}"><strong>{{ s.name }}</strong><span>{% for i in s['items'] %}<i class="dot c-{{ content.BY_SLUG[i].colour }}"></i>{% endfor %}</span></a></li>{% endfor %}</ul>
+      <a class="btn" href="{{ url_for('combos') }}">Build your own {{ ui.icon('arrow') }}</a>
+    </div>
+    {{ ui.crate_art() }}
+  </div>
+</section>
+
+{# ---------- Brand story, with the botanical illustration ---------- #}
+<section class="nature">
+  <div class="wrap nature-in">
+    <div class="nature-art" aria-hidden="true">
+      <div class="arch"></div>
+      {{ bot('palm', 'na-palm-l') }}{{ bot('palm-b', 'na-palm-r') }}{{ bot('lotus', 'na-lotus') }}{{ bot('coconut', 'na-coconut') }}{{ bot('mogra', 'na-mogra') }}{{ bot('marigold', 'na-mari') }}
+    </div>
+    <div class="nature-text">
+      <p class="eyebrow">Our story</p>
+      <h2>Inspired by nature. Honest about it.</h2>
+      <p class="lead">Zyptol already makes cleaning and hygiene products. Zyptol Home is our range for the place you clean most: your own.</p>
+      <dl class="reasons">{% for t, d in content.REASONS %}<div><dt>{{ t }}</dt><dd>{{ d }}</dd></div>{% endfor %}</dl>
+      <a class="btn line" href="{{ url_for('about') }}">Read our story {{ ui.icon('arrow') }}</a>
+    </div>
+  </div>
+</section>
+
+{# ---------- Packaging advertising: a concept diagram, no real partner brands ---------- #}
+<section class="pack" aria-labelledby="pack-h">
+  <div class="wrap">
+    <div class="pack-head">
+      <div>
+        <p class="eyebrow">Packaging advertising</p>
+        <h2 id="pack-h">Our packaging innovation</h2>
+      </div>
+      <p class="lead">A cleaning bottle stays in view at home until it is empty. We are opening part of our label to other brands, on every side of the bottle.</p>
+    </div>
+    {{ ui.pack_diagram() }}
+    <div class="pack-foot">
+      <p class="small">Concepts from our packaging study. Formats, sizes and prices are not final, and no partner brand is shown.</p>
+      <a class="btn" href="{{ url_for('advertising') }}">Advertise on our labels {{ ui.icon('arrow') }}</a>
+    </div>
+  </div>
+</section>
+
+{# ---------- Refills ---------- #}
+<section class="refill wrap">
+  <div class="refill-pic">{{ ui.img('refills/pouch', 'Concept design of a pink refill pouch beside a hand wash bottle', '(max-width: 900px) 92vw, 44vw') }}</div>
+  <div class="refill-text">
+    <p class="eyebrow">Refills</p>
+    <h2>Keep the bottle. Refill the rest.</h2>
+    <p>That is where we want to go. Refill packs are not on sale yet, and you can tell us which one you would use first.</p>
+    <a class="btn line" href="{{ url_for('refills') }}">See the refill plan</a>
+  </div>
+</section>
+
+{# ---------- Launch countdown ---------- #}
+<section class="launch">
+  <div class="garland" aria-hidden="true"></div>
+  <div class="wrap">{{ ui.countdown('count') }}<p class="launch-note"><span>Midnight, India time. Pre-book now and we will confirm price, stock and delivery with you on WhatsApp.</span><a class="btn gold" href="{{ url_for('shop') }}">Pre-book now</a></p></div>
+</section>
+
+{# ---------- Business supply ---------- #}
+<section class="biz wrap">
+  <a class="biz-card" href="{{ url_for('business') }}">
+    {{ ui.img('business/bulk', 'Rows of Zyptol Home bottles on a dark blue background', '(max-width: 900px) 92vw, 50vw') }}
+    <div class="biz-text">
+      <p class="eyebrow">B2B enquiry</p>
+      <h2>Cleaning for more than one home?</h2>
+      <p>Offices, hotels, restaurants and institutions can ask us about bulk supply.</p>
+      <ul class="segs">{% for t, d in content.SEGMENTS %}<li>{{ t }}</li>{% endfor %}</ul>
+      <span class="btn">Business supply {{ ui.icon('arrow') }}</span>
+    </div>
+  </a>
+</section>
+{% endblock %}

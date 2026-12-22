@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Refills: the plan so far | Zyptol Home{% endblock %}
+{% block desc %}Zyptol Home wants you to keep the bottle and refill it. Refill packs are not on sale yet. Tell us which product you would refill first.{% endblock %}
+{% block content %}
+<section class="refill-hero">
+  <div class="wrap">
+    <div><p class="eyebrow">Refills</p><h1>Keep the bottle.</h1><p class="lead">We want Zyptol Home to be a range you buy once and top up.</p><p class="status"><strong>Coming later.</strong> Refill packs are not on sale yet. The launch on {{ cfg.LAUNCH_LABEL }} is bottles only.</p><a class="btn" href="#form">Tell us what you would refill</a></div>
+    <div class="arch-pic">{{ ui.img('refills/pouch', 'Concept design of a pink refill pouch beside a hand wash bottle', '(max-width: 900px) 92vw, 44vw', True) }}{{ ui.bot('lotus', 'ap-lotus') }}</div>
+  </div>
+</section>
+<section class="sec wrap two-col">
+  <div><h2>What is settled, and what is not</h2>
+    <dl class="rows"><div><dt>Launch size</dt><dd>500 ml bottles, all five products</dd></div><div><dt>Refill format</dt><dd>To be confirmed. The pouch shown here is a design concept.</dd></div><div><dt>Refill size and price</dt><dd>To be confirmed</dd></div><div><dt>First product to get one</dt><dd>To be confirmed. Your message helps us see what people want.</dd></div></dl>
+  </div>
+  <div class="form-card"><h2>Which one would you use?</h2>{{ ui.enquiry(form, kind, values, errors, limits) }}</div>
+</section>
+{% endblock %}

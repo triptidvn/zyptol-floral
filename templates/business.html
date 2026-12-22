@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Bulk and commercial supply | Zyptol Home{% endblock %}
+{% block desc %}Cleaning products for offices, hotels, restaurants and institutions. Tell Zyptol Home what you need and continue the bulk enquiry on WhatsApp.{% endblock %}
+{% block share %}images/business/share.jpg{% endblock %}
+{% block content %}
+<section class="biz-hero">
+  {{ ui.img('business/bulk', 'Rows of Zyptol Home bottles on a dark blue background', '100vw', True) }}
+  <div class="wrap"><p class="eyebrow">B2B enquiry</p><h1>Cleaning for a lot of people?</h1><p class="lead">Ask us about bulk and commercial supply of all five products.</p><a class="btn lime" href="#form">Start an enquiry</a></div>
+</section>
+<div class="garland" aria-hidden="true"></div>
+<section class="sec wrap two-col">
+  <div><h2>Who we can talk to</h2><dl class="rows">{% for t, d in content.SEGMENTS %}<div><dt>{{ t }}</dt><dd>{{ d }}</dd></div>{% endfor %}</dl>
+    <h3>What happens next</h3><ol class="steps"><li>You send the enquiry on WhatsApp.</li><li>We discuss products, quantity and place of delivery.</li><li>Price and terms are agreed with you directly.</li></ol>
+    <p class="small">Bulk sizes, minimum quantities and prices are not published yet.</p></div>
+  <div class="form-card"><h2>Tell us what you need</h2>{{ ui.enquiry(form, kind, values, errors, limits) }}</div>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ room.name }} cleaning products | Zyptol Home{% endblock %}
+{% block desc %}Zyptol Home for the {{ room.name|lower }}: {% for s in room['items'] %}{{ content.BY_SLUG[s].name }}{{ ', ' if not loop.last }}{% endfor %}. Launching {{ cfg.LAUNCH_LABEL }}.{% endblock %}
+{% block content %}
+<section class="room-hero">
+  {{ ui.img(room.image, room.alt, '100vw', True) }}
+  <div class="wrap"><div class="room-card">{{ ui.bot('sprig', 'room-sprig') }}<p class="eyebrow">Shop by concern</p><h1>{{ room.title }}</h1><p>{{ room.intro }}</p></div></div>
+</section>
+<div class="wrap shop-bar rooms-bar">
+  <ul class="chips"><li><a href="{{ url_for('shop') }}">All</a></li>{% for r in content.ROOMS %}<li><a href="{{ url_for('room', slug=r.slug) }}"{% if r.slug == room.slug %} aria-current="page"{% endif %}>{{ r.name }}</a></li>{% endfor %}</ul>
+  <button type="button" class="btn js-only" data-add-set="{{ room['items']|join(',') }}">Add all {{ room['items']|length }} to cart</button>
+</div>
+<div class="wrap grid {{ 'three' if room['items']|length == 3 else 'two' }}">
+  {% for s, why in room['items'].items() %}{{ ui.card(content.BY_SLUG[s], '(max-width: 700px) 46vw, 31vw', why, level=2) }}{% endfor %}
+</div>
+{% endblock %}

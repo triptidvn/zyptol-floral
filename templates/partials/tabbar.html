@@ -1,0 +1,7 @@
+<nav class="tabs" aria-label="Quick links">
+  {% for name, text, ic in [('home', 'Home', 'home'), ('shop', 'Shop', 'shop'), ('combos', 'Combos', 'combo')] %}
+  <a href="{{ url_for(name) }}"{% if request.endpoint == name %} aria-current="page"{% endif %}>{{ ui.icon(ic) }}{{ text }}</a>
+  {% endfor %}
+  <a href="{{ wa_general }}" target="_blank" rel="noopener">{{ ui.icon('wa') }}WhatsApp</a>
+  <a href="{{ url_for('cart') }}" data-cart-open{% if request.endpoint == 'cart' %} aria-current="page"{% endif %}>{{ ui.icon('cart') }}Cart <b data-cart-count hidden></b></a>
+</nav>
